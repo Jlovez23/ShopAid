@@ -25,4 +25,9 @@ public class Ingredient{
 		this.quantity = quantity;
 	}
 
+	public void print(){
+		int quantity = this.getQuantity();
+		String Squantity = Integer.toString(quantity);
+		System.out.println(this.getName() + ": " + Squantity + " remaining");
+	}
 }

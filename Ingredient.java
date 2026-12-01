@@ -1,4 +1,6 @@
-public class Ingredient{
+import java.io.*;
+
+public class Ingredient implements Serializable{
 	String name;
 	int quantity;
 	int minimumStock;

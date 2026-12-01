@@ -97,7 +97,7 @@ public class InventoryManager{
 		String Response = "";
 		Scanner input = new Scanner(System.in);
 		while(keepGoing){
-			System.out.println("Please input the" + Attribute + "  of your item");
+			System.out.println("Please input the " + Attribute + " of your item");
 			Response = input.nextLine();
 			System.out.println("You entered: " + Response);
 			System.out.println("Confirm? (Y/N): ");
@@ -143,7 +143,9 @@ public class InventoryManager{
 		System.out.println("0) Quit");
 		System.out.println("1) Update Quantities");
 		System.out.println("2) Display Shopping List");
-		System.out.println("3) Add Items");
+		System.out.println("3) Add an ingredient");
+		System.out.println("4) Remove an ingredient");
+		System.out.println("5) Display entire inventory");
 		System.out.print("\nAction: ");
 		Scanner input = new Scanner(System.in);
 		response = input.nextLine();
@@ -207,7 +209,7 @@ public class InventoryManager{
 	
 
 	public void displayShoppinglist(){
-		sortInventory("Quantity");
+		sortInventory("2");
 		for (Ingredient ingredient : Ingredients){
 		       if (ingredient.getMinimumStock() >= ingredient.getQuantity())
 		       		ingredient.print();	       
@@ -227,9 +229,9 @@ public class InventoryManager{
 	}
 
 	private void sortInventory(String response){
-		if(response.equalsIgnoreCase("name"))
-			Ingredients.sort(Comparator.comparingInt(Ingredient::getQuantity));
-		else if(response.equalsIgnoreCase("Quantity"))
+		if(response.equals("1"))
+			Ingredients.sort(Comparator.comparing(Ingredient::getName));
+		else if(response.equalsIgnoreCase("2"))
 			Ingredients.sort(Comparator.comparingInt(Ingredient::getQuantity));
 	}
 }

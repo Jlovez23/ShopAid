@@ -153,18 +153,18 @@ public class InventoryManager{
 	}
 
 	public void loadSample(){
-		Ingredients.add(new Ingredient("Milk", 1, 0));
+		Ingredients.add(new Ingredient("Milk", 0, 0));
 		Ingredients.add(new Ingredient("Eggs", 12, 6));
 		Ingredients.add(new Ingredient("Bread", 16, 6));
-		Ingredients.add(new Ingredient("Chicken", 2, 1));
+		Ingredients.add(new Ingredient("Chicken", 1, 1));
 		Ingredients.add(new Ingredient("Ground Beef", 2, 1));
 		Ingredients.add(new Ingredient("Apples", 4, 1));
 		Ingredients.add(new Ingredient("Potatoes", 6, 2));
-		Ingredients.add(new Ingredient("Onions", 2, 1));
+		Ingredients.add(new Ingredient("Onions", 1, 1));
 		Ingredients.add(new Ingredient("Cereal", 2, 1));
 		Ingredients.add(new Ingredient("Spaghetti noodles", 2, 1));
 		Ingredients.add(new Ingredient("Macaroni noodles", 2, 1));
-		Ingredients.add(new Ingredient("Peanut Butter", 1, 0));
+		Ingredients.add(new Ingredient("Peanut Butter", 0, 0));
 		Ingredients.add(new Ingredient("Jelly", 1, 0));
 	}
 
@@ -231,7 +231,7 @@ public class InventoryManager{
 	private void sortInventory(String response){
 		if(response.equals("1"))
 			Ingredients.sort(Comparator.comparing(Ingredient::getName));
-		else if(response.equalsIgnoreCase("2"))
+		else if(response.equals("2"))
 			Ingredients.sort(Comparator.comparingInt(Ingredient::getQuantity));
 	}
 }

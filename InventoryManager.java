@@ -6,15 +6,21 @@ public class InventoryManager{
 
 	public static void main(String[] args){
 		InventoryManager a = new InventoryManager();
-		a.start();
 	}
 
-	public void RemoveIngredient(){
+	public InventoryManager(){
+		this.loadList();
+		this.start();
+		this.saveList();
+	}
+
+	public void removeIngredient(){
 		boolean keepGoing = true;
+		String ingredientName = "";
 		Scanner input = new Scanner(System.in);
 		while(keepGoing){
 			System.out.println("input the name of the ingredient you want to remove.");
-			String ingredientName = input.nextLine();
+			ingredientName = input.nextLine();
 			System.out.println("You entered " + ingredientName);
 			System.out.print("Confirm? (Y/N): ");
 			String answer = input.nextLine();
@@ -22,7 +28,7 @@ public class InventoryManager{
 				keepGoing = false;
 		}
 		for (int i = 0; i < Ingredients.size(); i++) {
-			if (ingredients.get(i).getName().equalsIgnoreCase(ingredientName)){
+			if (Ingredients.get(i).getName().equalsIgnoreCase(ingredientName)){
 				Ingredients.remove(i);
 				System.out.println(ingredientName + " removed.");
 				return;
@@ -31,30 +37,45 @@ public class InventoryManager{
 		System.out.println("Ingredient not found.");
 	}
 
-	public void QuantityUpdater(){
+	public void quantityUpdater(){
 		Scanner input = new Scanner(System.in);
+		int quantity = 0;
 		displayInventory();
 		System.out.println("What item are we updating?");
 		String response = input.nextLine();
-		ingredient = search(response);
+		Ingredient ingredient = search(response);
+		if (ingredient == null)
+			return;
 		System.out.println("How much do you have now?");
 		response = input.nextLine();
 		try{
-			int quantity = Integer.parseInt(response);
+			quantity = Integer.parseInt(response);
 		}
 		catch (NumberFormatException e){
 			System.out.println("Please enter a valid number.");
 		}
-		this.setQuantity(quantity);
-		this.print();
+		ingredient.setQuantity(quantity);
+		ingredient.print();
+	}
+
+	public Ingredient search(String response){
+		for (Ingredient ingredient : Ingredients){
+			if (ingredient.getName().equalsIgnoreCase(response)){
+				System.out.println(ingredient.getName() + " found!");
+				return ingredient;
+			}
+		}		
+		System.out.println("Item not found" + " you entered " + response);
+		return null;
 	}
 
 	public void addIngredient(){
 		String name = Checker("Name");	
-		
+		int quantity = 0;
+		int MinimumStock = 0;
 		String Squantity = Checker("quantity");
 		try {
-			int quantity = Integer.parseInt(Squantity);
+			quantity = Integer.parseInt(Squantity);
 		}
 		catch (NumberFormatException e){
 			System.out.println("Please enter a valid number.");
@@ -62,18 +83,19 @@ public class InventoryManager{
 		
 		String SMinimumStock = Checker("Minimum Stock");
 		try {
-			int MinimumStock = Integer.parseInt(SMinimumStock);
+			MinimumStock = Integer.parseInt(SMinimumStock);
 		}
 		catch (NumberFormatException e) {
 			System.out.println("Please enter a valid number.");
 		}
 
-		Ingredient.add(new Ingredient(name, quantity, MinimumStock));
+		Ingredients.add(new Ingredient(name, quantity, MinimumStock));
 	}
 
 	public String Checker(String Attribute){
 		boolean keepGoing = true;
-		String Response;
+		String Response = "";
+		Scanner input = new Scanner(System.in);
 		while(keepGoing){
 			System.out.println("Please input the" + Attribute + "  of your item");
 			Response = input.nextLine();
@@ -96,17 +118,16 @@ public class InventoryManager{
 				keepGoing = false;
 			}
 			else if (response.equals("1"))
-				//QuantityUpdater();
-				System.out.println("Quantity Updater needed");
+				quantityUpdater();
 
 			else if (response.equals("2"))
 				displayShoppinglist();
 
 			else if (response.equals("3"))
-				addIngredients();
+				addIngredient();
 
 			else if (response.equals("4"))
-				removeIngredients();
+				removeIngredient();
 
 			else if (response.equals("5"))
 				displayInventory();
@@ -161,7 +182,7 @@ public class InventoryManager{
 			System.out.println("No data loaded.");
 			System.out.println("Load sample data? (Y/N)\nWarning! this will wipe any previous data!!! only do on first use or if data is corrupted!");
 			Scanner input = new Scanner(System.in);
-			Response = input.nextLine();
+			String Response = input.nextLine();
 			if (Response.equalsIgnoreCase("Y"))
 				loadSample();
 		}
@@ -186,10 +207,10 @@ public class InventoryManager{
 	
 
 	public void displayShoppinglist(){
-		sortInventory(Quantity);
-		for (Ingredient Ingredient : Ingredients){
-		       if (this.getMinimumQuantity >= this.getQuantity)
-		       		this.print();	       
+		sortInventory("Quantity");
+		for (Ingredient ingredient : Ingredients){
+		       if (ingredient.getMinimumStock() >= ingredient.getQuantity())
+		       		ingredient.print();	       
 		}
 	}
 
@@ -198,10 +219,10 @@ public class InventoryManager{
 		System.out.println("Would you like Inventory sorted by Name or Quantity?");
 		System.out.println("1) Name");
 		System.out.println("2) Quantity");
-		response = input.nextLine();
+		String response = input.nextLine();
 		sortInventory(response);
-		for (Ingredient Ingredient : Ingredients){
-			this.print();
+		for (Ingredient ingredient : Ingredients){
+			ingredient.print();
 		}
 	}
 
@@ -211,5 +232,6 @@ public class InventoryManager{
 		else if(response.equalsIgnoreCase("Quantity"))
 			Ingredients.sort(Comparator.comparingInt(Ingredient::getQuantity));
 	}
+}
 
 class Ingredientlist extends ArrayList<Ingredient>{}
